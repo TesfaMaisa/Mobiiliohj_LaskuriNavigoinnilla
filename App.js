@@ -1,20 +1,34 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View, Button, FlatList, TextInput} from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import HomeScreen from './Homescreen';
+import History from './History';
 
 export default function App() {
+
+  const Stack = createNativeStackNavigator();
+  
+
+  
+
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+        <NavigationContainer>
+          <Stack.Navigator>
+          <Stack.Screen name="Laskin" component={HomeScreen}/>
+          <Stack.Screen name="Historia" component={History}/>
+      </Stack.Navigator>
+      </NavigationContainer>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#ff0404ff',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent:'space-around',
   },
 });
